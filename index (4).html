@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add("wf-loading");</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFF4FA">
+<title>團隊合作經驗與個人風格調查問卷</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<style>
+:root{--ink:#1e1e1e;--c:#b69cff;--px:"Press Start 2P",ui-monospace,monospace;--btn:#6b6b6b;--bv:inset 3px 3px 0 #b8b8b8,inset -3px -3px 0 #3c3c3c}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{min-height:100dvh;color:var(--ink);font:500 16px/1.65 "Noto Sans TC",system-ui,sans-serif;background:conic-gradient(#6b4a33 25%,#5a3e2a 0 50%,#6b4a33 0 75%,#4e3624 0) 0 0/32px 32px;overflow-x:hidden;transition:opacity .18s ease-out}
+html.wf-loading body{opacity:0}
+body::before,body::after{content:"";position:fixed;left:0;right:0;z-index:-1;pointer-events:none}
+body::before{inset:0;background:rgba(0,0,0,.38)}
+body::after{bottom:0;height:26px;background:linear-gradient(#7cbd4a 0 10px,#5a9a34 0 14px,#4a3424 0);border-top:3px solid #000}
+#top{position:fixed;inset:0 0 auto;padding:max(12px,env(safe-area-inset-top)) 16px 0;z-index:5;pointer-events:none}
+.tw{max-width:720px;margin:auto;display:flex;align-items:center;gap:12px}
+#cnt{font:400 11px var(--px);color:#fff;text-shadow:2px 2px 0 #3e3e3e;white-space:nowrap}
+#cnt:empty{display:none}
+#track{flex:1;height:18px;border:3px solid #000;background:#373737;box-shadow:inset 0 3px 0 #1e1e1e;overflow:hidden}
+#fill{position:relative;height:100%;width:0;background:var(--c);border-right:3px solid #000;transition:width .5s steps(8),background .6s}
+#fill::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 13px,rgba(0,0,0,.35) 13px 16px),linear-gradient(rgba(255,255,255,.45) 0 3px,transparent 3px)}
+#app{width:100%;display:flex;justify-content:center}
+main{min-height:100dvh;display:flex;align-items:flex-start;justify-content:center;padding:52px 14px 40px}
+@media(min-width:700px){main{align-items:center;padding:64px 24px 44px}}
+.card{width:100%;max-width:720px;background:#c6c6c6;border:4px solid #000;box-shadow:inset 4px 4px 0 #fff,inset -4px -4px 0 #555,8px 8px 0 rgba(0,0,0,.45);padding:22px 20px 0;animation:in .32s steps(6)}
+.card.back{animation-name:inb}
+@keyframes in{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+@keyframes inb{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+@media(min-width:700px){.card{padding:34px 38px 0}}
+.row{margin-bottom:14px}
+.chip{display:inline-block;white-space:nowrap;max-width:100%;background:var(--c);color:#000;border:3px solid #000;box-shadow:inset 2px 2px 0 rgba(255,255,255,.55),inset -2px -2px 0 rgba(0,0,0,.25);padding:2px 12px;font-size:13px;font-weight:700;line-height:1.5}
+.note{background:#100010;color:#fff;border:3px solid #2d0a63;box-shadow:inset 0 0 0 2px #1a0540;padding:9px 13px;font-size:13.5px;line-height:1.6;margin-bottom:18px}
+.note summary{font-weight:700;cursor:pointer;list-style:none;color:#e6d4ff}
+.note summary::after{content:" ▾"}
+.note[open] summary::after{content:" ▴"}
+.note p{margin-top:6px}
+.q{display:flex;gap:12px;align-items:flex-start}
+.no{flex:none;width:40px;height:40px;background:var(--c);border:3px solid #000;box-shadow:inset 3px 3px 0 rgba(255,255,255,.55),inset -3px -3px 0 rgba(0,0,0,.28);display:grid;place-items:center;font:400 13px var(--px);margin-top:1px}
+h2{font-weight:700;font-size:clamp(20px,5.4vw,26px);line-height:1.5}
+.hint{margin:8px 0 0 52px;font-size:14px;font-weight:700;color:#3a3a3a}
+.ans{margin-top:22px}
+.anch{display:grid;gap:10px;margin-bottom:14px}
+@media(min-width:560px){.anch{grid-template-columns:1fr 1fr}}
+.anch div{border:3px solid #000;padding:10px 13px;font-size:14px;line-height:1.55;font-weight:700;color:#1e1e1e;box-shadow:inset 3px 3px 0 rgba(255,255,255,.45),inset -3px -3px 0 rgba(0,0,0,.2)}
+.anch div:first-child{background:#d8b574}
+.anch div:last-child{background:#9fc7e0}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+button{font:inherit;color:#fff;cursor:pointer;background:var(--btn);border:3px solid #000;border-radius:0;box-shadow:var(--bv);text-shadow:2px 2px 0 #3e3e3e}
+button.on{background:#3f8a1f;box-shadow:inset 3px 3px 0 #8fd05a,inset -3px -3px 0 #25560f}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media(hover:hover){button:hover:not(.on){background:#6d7bb0;box-shadow:inset 3px 3px 0 #b0bbe6,inset -3px -3px 0 #3d4770}}
+.scale button{min-height:88px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:12px 2px 6px;font-size:11.5px;font-weight:700;line-height:1.25}
+.scale b{font:400 18px/1.2 var(--px);margin-bottom:8px}
+.scale span{display:block;text-align:center;min-height:2.5em}
+@media(max-width:559px){
+ .scale.ag{grid-template-columns:1fr;gap:10px}
+ .scale.ag button{flex-direction:row;justify-content:flex-start;gap:14px;min-height:54px;padding:6px 16px;font-size:16px}
+ .scale.ag b{font-size:15px;width:24px;margin:0}
+ .scale.ag span{min-height:0;text-align:left}
+}
+.opts{display:grid;gap:10px}
+.opts button{display:flex;gap:12px;align-items:center;text-align:left;padding:15px 16px;font-weight:700}
+.opts i{flex:none;width:20px;height:20px;border:3px solid #000;background:#373737;box-shadow:inset 2px 2px 0 #1e1e1e}
+.opts .on i{background:#7cbd4a;box-shadow:inset 3px 3px 0 #b6f27e,inset -3px -3px 0 #3d7a1f}
+.nav{position:sticky;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:12px;margin:22px -20px 0;padding:14px 20px max(16px,env(safe-area-inset-bottom));background:#c6c6c6;border-top:4px solid #555}
+@media(min-width:700px){.nav{margin:26px -38px 0;padding:16px 38px 20px}}
+.ghost{border:0;box-shadow:none;background:none;color:var(--ink);text-shadow:none;font-weight:700;padding:10px 4px}
+.ghost:hover,.ghost:active{background:none!important;box-shadow:none!important;text-decoration:underline;text-underline-offset:4px}
+.cta{padding:12px 26px;font-weight:700;font-size:16px}
+.cta:disabled{background:#4a4a4a;color:#8a8a8a;text-shadow:none;box-shadow:inset 3px 3px 0 #626262,inset -3px -3px 0 #333;pointer-events:none}
+h1{font-weight:700;font-size:clamp(26px,8.2vw,50px);line-height:1.3;margin:4px 0 14px;text-wrap:balance}
+h1 em{font-style:normal;background:linear-gradient(transparent 58%,#7cbd4a 58%)}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tags span{border:3px solid #000;padding:2px 12px;font-weight:700;font-size:13.5px;box-shadow:inset 2px 2px 0 rgba(255,255,255,.45),inset -2px -2px 0 rgba(0,0,0,.2)}
+.tags span:nth-child(1){background:#d8b574}.tags span:nth-child(2){background:#9fc7e0}
+.lead{font-size:15px;line-height:1.8}
+.big{font-size:64px;line-height:1;margin:6px 0 10px}
+.err{margin-top:14px;font-weight:700;color:#a01818}
+.err button{margin-top:12px;padding:10px 22px}
+.nav.solo{position:static;display:block;border:0;background:none;margin:22px 0 0;padding:0 0 22px}
+.nav.solo .cta{width:100%;padding:14px}
+.wb{word-break:keep-all;line-break:strict;overflow-wrap:break-word}
+h2,.hint,.lead,.note p,.anch div{text-wrap:balance}
+h2,.anch div,.opts span{min-width:0}
+.opts span{flex:1}
+.nb{white-space:nowrap;font-size:.9em}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.sub{display:block;width:fit-content;max-width:100%;background:#8b8b8b;color:#fff;text-shadow:2px 2px 0 #3e3e3e;border:3px solid #000;box-shadow:inset 3px 3px 0 #373737,inset -3px -3px 0 #c6c6c6;padding:2px 14px;font-weight:700;font-size:14px;margin:0 0 14px}
+.rec{display:flex;gap:10px;align-items:stretch}
+.rec button{flex:1;min-width:0}
+.rec input{width:7.2em;flex:none;font:400 15px var(--px);letter-spacing:.04em;text-transform:uppercase;text-align:center;border:3px solid #000;border-radius:0;box-shadow:inset 3px 3px 0 #373737,inset -3px -3px 0 #c6c6c6;padding:0 8px;background:#000;color:#fff}
+.rec input.hid{display:none}
+.rec input:focus{outline:3px solid var(--ink);outline-offset:2px}
+@media(max-width:699px){
+ main{padding:50px 6px 40px}
+ #top{padding-left:8px;padding-right:8px}
+ .card{padding:18px 14px 0;box-shadow:inset 4px 4px 0 #fff,inset -4px -4px 0 #555,5px 5px 0 rgba(0,0,0,.45)}
+ .nav{margin:20px -14px 0;padding:12px 14px max(14px,env(safe-area-inset-bottom))}
+ .anch div{padding:9px 11px}
+ .opts button{padding:14px 13px}
+ .scale{gap:5px}
+}
+</style>
+</head>
+<body>
+<div id="top"><div class="tw"><div id="track"><div id="fill"></div></div><span id="cnt"></span></div></div>
+<main><div id="app"></div></main>
+<script>
+/* ===== 設定：填入 Supabase 專案資訊（anon key 可公開，安全性由 RLS 控制）===== */
+const SUPABASE_URL = "https://vuoobrmvoliugpfueqop.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZ1b29icm12b2xpdWdwZnVlcW9wIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1NjExMTMsImV4cCI6MjExMjEzNzExM30.obSbMsA66Fv4guV0qAShfcwaBEBefIq3sAzVyML15C8";
+const DELAY = 700; // 選完答案後自動跳題的等待時間（毫秒）
+
+/* ===== 題目資料（題幹文字與原問卷一致）===== */
+const S = {
+A:["區段 A：個人風格簡易測驗（MBTI）","說明：請依照您平時最自然的反應與習慣評分（1～2 分偏向左側描述，3 分為中間／視情況而定，4～5 分偏向右側描述）。即使沒做過 MBTI 測驗也可直接作答。","#b69cff"],
+B:["區段 B：情境錨點與組員背景","說明：接下來請回想您「最近一次」3 人以上的小組合作（例如課堂報告、專題、社團活動或比賽），後面的題目皆請針對「那一次合作經驗」作答。","#ffd84d"],
+C:["區段 C：組員風格輪廓與互動角色（免猜測 MBTI 類型）","說明：請回想那次合作中，「互動最順暢」與「互動最容易卡關／有摩擦」的組員（可各選 1 位，若無明顯卡關可只填互動最順暢的一位），勾選他較貼近的相處特徵（不確定可勾「不確定」）：","#5ee6b8"],
+D:["區段 D：團隊帶領經驗（僅限擔任組長／召集人者填答）","說明：請回想您在那次合作中帶領團隊的實際狀況。\n（1 = 非常不同意 ～ 5 = 非常同意）","#ff8fb8"],
+E:["區段 E：對組長或主管的期待","說明：如果由組長或主管帶領團隊，您偏好哪一種帶領方式？請在 1～5 分中選出最符合您的位置（3 分代表沒有特別偏好）。","#6cc8ff"]};
+const AG=["非常|不同意","不同意","普通","同意","非常|同意"];
+const an=(id,sec,t,l,r,mid)=>({id,sec,t,type:"anchor",l,r,mid:mid||"中間"});
+const ag=(id,sec,t)=>({id,sec,t,type:"agree",F:1});
+const ch=(id,sec,t,o,x={})=>({id,sec,t,type:"choice",o,...x});
+const hint="（1 = 全都不認識 ～ 5 = 全都很熟）";
+const SM="互動最順暢的組員";
+const Q=[
+an("A1","A","1. 能量來源傾向（E / I）","1（與人互動能讓我充電，喜歡邊討論邊想）","5（獨處能讓我充電，習慣自己想好再說）"),
+an("A2","A","2. 資訊接收偏好（S / N）","1（重視具體細節、實際步驟與既有經驗）","5（重視大方向、創意發想與未來可能性）"),
+an("A3","A","3. 決策判斷方式（T / F）","1（做決定時重視客觀邏輯、公平與效率）","5（做決定時重視人際和諧與他人感受）"),
+an("A4","A","4. 處事態度與節奏（J / P）","1（喜歡計畫明確、按部就班提早完成）","5（喜歡保留彈性、隨狀況調整或最後衝刺）"),
+ch("A5","A","5. 您先前是否曾測過 MBTI？是透過什麼方式得知？（單選）",["正式施測（官方或付費）","網路免費測驗","自己對照描述判斷","沒測過／不清楚自己的類型"]),
+{id:"B1",sec:"B",t:"1. 本次合作過程中和您互動最順暢的組員，於合作之前，對該組員的熟悉程度?",h:hint,type:"num",lo:"全都|不認識",hi:"全都|很熟"},
+{id:"B2",sec:"B",t:"2. 本次合作過程中和您最容易卡關或產生摩擦的的組員，於合作之前，對該組員的熟悉程度?",h:hint,type:"num",lo:"全都|不認識",hi:"全都|很熟"},
+ch("C1","C","1.溝通與思考節奏：",["偏先聊邊想／外向互動","偏先想好再說／內向沉穩","不確定"],{sub:SM}),
+ch("C2","C","2.看待任務的角度：",["偏重細節與落地執行","偏重構想與大方向","不確定"],{sub:SM}),
+ch("C3","C","3.決策與推進習慣：",["偏重邏輯與計畫進度","偏重氛圍與彈性調整","不確定"],{sub:SM}),
+ch("C4","C","4.進度排程方式：",["偏重事先排程計畫","偏重視情況彈性調整","不確定"],{sub:SM}),
+ch("C5","C","5.在合作的互動中我覺得合作起來最流暢的部分（可複選）：",["1溝通與思考節奏","2看待任務的角度","3決策與推進習慣","4進度排程方式"],{sub:SM,type:"multi"}),
+ch("C6","C","我們主要卡關的地方（可複選）：",["溝通方式或頻率不同","對細節或大方向的重視程度不同","決策標準不同（重邏輯／重感受）","時間與進度控管節奏不同","幾乎沒有卡關"],{sub:"互動最容易卡關或產生摩擦的組員（若無可跳過）",type:"multi",excl:4,opt:1}),
+{id:"C7",sec:"C",t:"記得此位與您最合的MBTI為何？",sub:"選填：",type:"recall",opt:1},
+{id:"C8",sec:"C",t:"記得此位與您最容易產生摩擦的MBTI為何？",sub:"選填：",type:"recall",opt:1},
+ch("ROLE","D","您在那次合作中是否擔任組長／召集人？",["是","否"]),
+ag("D1","D","1. 分配任務時，我會刻意依據組員的強項與性格偏好來安排工作。"),
+ag("D2","D","2. 合作過程中，我會配合不同組員的習慣，調整聯絡方式、回饋語氣或內部死線。"),
+ag("D3","D","3. 我會透過平時觀察、直接詢問或參考性格測驗（如 MBTI），主動去了解組員的做事風格，使自己更容易帶領小組"),
+an("E1","E","1. 交代任務時","1（強烈希望給明確範例、格式與步驟）","5（強烈希望只給目標方向，讓我自由發揮）","無偏好"),
+an("E2","E","2. 需要討論時","1（強烈希望直接開會／語音現場討論）","5（強烈希望會前先給文字議程與資料，準備後再談）","無偏好"),
+an("E3","E","3. 管理進度時","1（強烈希望中途設多個檢查點定期回報）","5（強烈希望只定最終死線，過程自己安排）","無偏好"),
+an("E4","E","4. 給予負面回饋時","1（強烈希望直接指出問題與改法）","5（強烈希望先肯定做得好的部分，再提建議）","無偏好")
+];
+
+/* ===== 文字排版：半形符號、括號不拆行、依詞語斷行 ===== */
+const SEG=Intl.Segmenter?new Intl.Segmenter("zh-Hant",{granularity:"word"}):null;
+if(SEG)document.body.classList.add("wb");
+const CJK=/[\u3400-\u9fff]/;
+function wb(t){
+  if(!SEG)return t;let out="",prev="";
+  for(const{segment:g}of SEG.segment(t)){
+    if(prev&&!/^[\s\u00a0，。、？！；:：」』)]/.test(g)&&!/[\s\u00a0「『(]$/.test(prev)&&((CJK.test(prev)&&CJK.test(g))||/[，、；]$/.test(prev)))out+="<wbr>";
+    out+=g;prev=g;
+  }
+  return out;
+}
+function fmt(s){
+  s=s.replace(/\n/g," ").replace(/\s*=\s*/g,"=").replace(/\s*～\s*/g,"~").replace(/／/g,"/").replace(/：\s*/g,": ").replace(/。\s*$/,"").trim();
+  s=s.replace(/([A-Za-z0-9]) +(?=[\u3400-\u9fff])/g,"$1\u00a0").replace(/([\u3400-\u9fff]) +(?=[A-Za-z0-9])/g,"$1\u00a0");
+  s=s.replace(/ *[（(]([^）)]*)[）)] */g,(m,inn,off,str)=>{const rest=str.slice(off+m.length);return(off?" ":"")+"\u0001"+inn+"\u0002"+((!rest||/^[，。、？！；:：」』]/.test(rest))?"":" ")});
+  return s.split(/(\u0001[^\u0002]*\u0002)/).map(p=>p[0]==="\u0001"?`<span class="nb">(${wb(p.slice(1,-1))})</span>`:wb(p)).join("");
+}
+function fit(){
+  document.querySelectorAll(".fl").forEach(e=>{
+    e.removeAttribute("data-one");e.style.fontSize="";e.style.whiteSpace="";
+    if(!e.textContent.trim())return;
+    e.style.whiteSpace="nowrap";
+    const min=+e.dataset.min||12;let fs=parseFloat(getComputedStyle(e).fontSize);
+    while(e.scrollWidth>e.clientWidth+.5&&fs>min){fs-=.5;e.style.fontSize=fs+"px"}
+    if(e.scrollWidth>e.clientWidth+.5){e.style.fontSize="";e.style.whiteSpace=""}else e.setAttribute("data-one","1");
+  });
+  document.querySelectorAll(".chip").forEach(c=>{
+    c.style.fontSize="";c.style.whiteSpace="";
+    const av=c.parentElement.clientWidth;let fs=parseFloat(getComputedStyle(c).fontSize);
+    while(c.getBoundingClientRect().width>av&&fs>11){fs-=.5;c.style.fontSize=fs+"px"}
+    if(c.getBoundingClientRect().width>av)c.style.whiteSpace="normal";
+  });
+  document.querySelectorAll(".nb").forEach(n=>{
+    if(n.closest(".chip,[data-one]"))return;
+    n.style.fontSize="";n.style.whiteSpace="";
+    const p=n.parentElement,cs=getComputedStyle(p),av=p.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),min=n.closest("h2")?13:11;
+    let fs=parseFloat(getComputedStyle(n).fontSize);
+    while(n.getBoundingClientRect().width>av&&fs>min){fs-=.5;n.style.fontSize=fs+"px"}
+    if(n.getBoundingClientRect().width>av)n.style.whiteSpace="normal";
+  });
+}
+addEventListener("resize",fit);
+if(document.fonts)document.fonts.ready.then(fit);
+
+/* ===== 流程 ===== */
+const SK="survey_draft_v1";
+const A={};let i=-1,dir="",busy=false,timer=null,startedAt=Date.now();
+try{const d=JSON.parse(localStorage.getItem(SK)||"null");if(d&&typeof d==="object"){if(d.A)Object.assign(A,d.A);if(typeof d.i==="number"&&d.i>=-1&&d.i<Q.length)i=d.i;if(d.startedAt)startedAt=d.startedAt}}catch(e){}
+function save(){try{localStorage.setItem(SK,JSON.stringify({A,i,startedAt}))}catch(e){}}
+const $=s=>document.querySelector(s);
+const steps=()=>Q.filter(q=>!q.F||A.ROLE===0);
+const INTRO=`<div class="tags"><span>${fmt("約 2～3 分鐘")}</span><span>完全匿名</span></div>
+<h1>團隊合作經驗與<wbr><em>個人風格</em><wbr>調查問卷</h1>
+<p class="lead">${fmt("您好！本問卷旨在了解不同個人風格在小組合作中的互動方式與合作成果。填答約需 2～3 分鐘，所有資料僅供學術報告分析使用，採完全匿名方式進行，請依照您的真實經驗放心填答，感謝您的協助！")}</p>
+<div class="nav solo"><button class="cta" id="go">開始填答</button></div>`;
+
+const isOn=(q,k)=>{const v=A[q.id];return q.type==="multi"?!!v&&v.includes(k):q.type==="recall"?!!v&&v.r===k:v===k};
+const answered=q=>{const v=A[q.id];return q.type==="recall"?!!v&&(v.r===0||!!v.v):q.type==="multi"?!!v&&v.length>0:v!==undefined};
+const canNext=q=>!!q.opt||answered(q);
+const nextLabel=(q,last)=>last?"送出問卷":(q.opt&&!answered(q)?"略過":"下一題");
+function sync(q){
+  document.querySelectorAll("[data-v]").forEach(b=>b.classList.toggle("on",isOn(q,+b.dataset.v)));
+  const n=$("#next");n.disabled=!canNext(q);n.textContent=nextLabel(q,steps().indexOf(q)===steps().length-1);
+}
+function theme(c){document.body.style.setProperty("--c",c);$("meta[name=theme-color]").content=c}
+function render(){
+  const L=steps();let h;
+  $("#cnt").textContent=(i>=0&&i<L.length)?`${i+1} / ${L.length}`:"";
+  if(i<0){theme("#ffc2de");h=INTRO}
+  else if(i>=L.length){theme("#5ee6b8");h=`<h1>感謝您的填答</h1><p class="lead">${busy?"正在送出…":"您的回覆已送出"}</p><div class="err" id="err"></div><div style="height:26px"></div>`}
+  else{
+    const q=L[i],v=A[q.id],[st,sd,col]=S[q.sec];
+    theme(col);
+    const m=q.t.match(/^(\d+)\.\s*/),n=m?m[1]:q.sec,txt=q.t.replace(/^\d+\.\s*/,"");
+    let body;
+    if(q.type==="choice"||q.type==="multi") body=`<div class="opts ${q.type==="multi"?"m":""}">${q.o.map((o,k)=>`<button data-v="${k}" class="${isOn(q,k)?"on":""}"><i></i><span class="fl">${fmt(o)}</span></button>`).join("")}</div>`;
+    else if(q.type==="recall") body=`<div class="opts"><div class="rec"><button data-v="1" class="${isOn(q,1)?"on":""}"><i></i><span class="fl">記得，是</span></button><input id="mb" class="${isOn(q,1)?"":"hid"}" maxlength="4" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="ENFP" value="${(v&&v.v)||""}"></div><button data-v="0" class="${isOn(q,0)?"on":""}"><i></i><span class="fl">不記得</span></button></div>`;
+    else{
+      const lab=k=>(q.type==="agree"?AG[k]:q.type==="anchor"?(k===2?q.mid:""):(k===0?q.lo:k===4?q.hi:"")).replace("|","<wbr>");
+      body=(q.type==="anchor"?`<div class="anch"><div class="fl">${fmt(q.l)}</div><div class="fl">${fmt(q.r)}</div></div>`:"")+
+      `<div class="scale ${q.type==="agree"?"ag":""}">${[0,1,2,3,4].map(k=>`<button data-v="${k+1}" class="${v===k+1?"on":""}"><b>${k+1}</b><span class="fl" data-min="10">${lab(k)}</span></button>`).join("")}</div>`;
+    }
+    h=`<div class="row"><span class="chip">${fmt(st)}</span></div>
+    <details class="note"><summary>說明</summary><p>${fmt(sd)}</p></details>
+    ${q.sub?`<div class="sub fl" data-min="12">${fmt(q.sub)}</div>`:""}
+    <div class="q"><span class="no">${n}</span><h2 class="fl" data-min="15">${fmt(txt)}</h2></div>${q.h?`<div class="hint fl" data-min="12">${fmt(q.h)}</div>`:""}
+    <div class="ans">${body}</div>
+    <div class="nav"><button class="ghost" id="prev" ${i===0?"style='visibility:hidden'":""}>← 上一題</button><button class="cta" id="next" ${canNext(q)?"":"disabled"}>${nextLabel(q,i===L.length-1)}</button></div>`;
+  }
+  $("#app").innerHTML=`<div class="card ${dir}">${h}</div>`;
+  $("#fill").style.width=(i<0?0:Math.min(100,i/L.length*100))+"%";
+  $("#fill").style.background=getComputedStyle(document.body).getPropertyValue("--c");
+  window.scrollTo(0,0);
+  if(i<0)$("#go").onclick=()=>go(1);
+  else if(i<L.length){
+    const q=L[i];
+    document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>pick(+b.dataset.v));
+    $("#prev").onclick=()=>go(-1);$("#next").onclick=()=>{if(canNext(q))go(1)};
+    const mb=$("#mb");if(mb)mb.oninput=()=>{mb.value=mb.value.toUpperCase().replace(/[^A-Z]/g,"");A[q.id]={r:1,v:mb.value};save();sync(q)};
+  }
+  fit();
+}
+function go(d){clearTimeout(timer);dir=d<0?"back":"";i=Math.max(-1,i+d);save();render();if(i>=steps().length)submit()}
+function pick(v){
+  const q=steps()[i];clearTimeout(timer);
+  if(q.type==="multi"){
+    let a=(A[q.id]||[]).slice();const k=a.indexOf(v);
+    if(k>=0)a.splice(k,1);else if(v===q.excl)a=[v];else{a=a.filter(x=>x!==q.excl);a.push(v)}
+    if(a.length)A[q.id]=a;else delete A[q.id];
+    save();sync(q);return; // 複選題不自動跳題
+  }
+  if(q.type==="recall"){
+    A[q.id]=v===1?{r:1,v:(A[q.id]&&A[q.id].v)||""}:{r:0};
+    const mb=$("#mb");mb.classList.toggle("hid",v!==1);
+    save();sync(q);
+    if(v===1)mb.focus();else timer=setTimeout(()=>go(1),DELAY);
+    return;
+  }
+  A[q.id]=v;
+  if(q.id==="ROLE"&&v!==0)Q.filter(x=>x.F).forEach(x=>delete A[x.id]);
+  save();sync(q);
+  timer=setTimeout(()=>go(1),DELAY);
+}
+document.addEventListener("keydown",e=>{
+  const L=steps();
+  if(e.target.tagName==="INPUT")return;
+  if(i<0&&e.key==="Enter")return go(1);
+  if(i<0||i>=L.length)return;
+  const q=L[i],n=+e.key;
+  if(q.type!=="recall"&&n>=1&&n<=(q.o?q.o.length:5))pick(q.o?n-1:n);
+  else if(e.key==="ArrowLeft"&&i>0)go(-1);
+});
+
+/* ===== 送出到 Supabase ===== */
+const sb=SUPABASE_URL.includes("YOUR-")?null:supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+async function submit(){
+  busy=true;
+  const answers={};steps().forEach(q=>answers[q.id]=A[q.id]);
+  const row={role:A.ROLE===0?"leader":"member",answers,meta:{v:2,ui:"pixel",seconds:Math.round((Date.now()-startedAt)/1000),ua:navigator.userAgent,lang:navigator.language}};
+  try{
+    if(!sb)console.warn("尚未設定 Supabase，僅輸出至 console：",row);
+    else{const{error}=await sb.from("survey_responses").insert(row);if(error)throw error}
+    try{localStorage.removeItem(SK)}catch(e){}
+    busy=false;dir="";render();$("#fill").style.width="100%";
+  }catch(err){
+    busy=false;render();
+    $("#err").innerHTML=`送出失敗: ${err.message||"網路異常"}，請檢查網路後重試<br><button id="retry">重新送出</button>`;
+    $("#retry").onclick=()=>{render();submit()};
+  }
+}
+render();
+(function(){const done=()=>{fit();document.documentElement.classList.remove("wf-loading")};const t=setTimeout(done,650);if(document.fonts)document.fonts.ready.then(()=>{clearTimeout(t);done()});else done()})();
+</script>
+</body>
+</html>

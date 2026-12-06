@@ -1,0 +1,1053 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8" />
+  <script>document.documentElement.classList.add("wf-loading");</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#ebe4d5" />
+  <title>團隊合作經驗與個人風格調查問卷</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <style>
+    /* ==========================================================================
+       整體水彩手繪繪本質感與自訂動態系統 (移植自 mbti (2).html)
+       ========================================================================== */
+    :root {
+      --ink-color: #463f3a;
+      --paper-bg: #faf6ee;
+      --watercolor-blue: #9cb6cc;
+      --watercolor-pink: #f4d2cb;
+      --watercolor-yellow: #fdf0d1;
+      --c: #bdd0e0;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Zen Maru Gothic', 'Microsoft JhengHei', sans-serif;
+      background-color: #ebe4d5;
+      color: var(--ink-color);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 12px;
+      margin: 0;
+      overflow-x: hidden;
+      transition: opacity 0.2s ease-out;
+    }
+    html.wf-loading body { opacity: 0; }
+
+    /* 手繪感有機圓角邊框 */
+    .sketch-box {
+      border: 2.5px solid var(--ink-color);
+      border-radius: 28px 34px 30px 32px / 32px 28px 34px 30px;
+      box-shadow: 0 4px 0 rgba(70, 63, 58, 0.12);
+    }
+
+    .sketch-pill {
+      border: 2.2px solid var(--ink-color);
+      border-radius: 999px;
+    }
+
+    .sketch-card-left {
+      border: 2px dashed #6b5e57;
+      border-radius: 18px 22px 19px 21px / 20px 18px 22px 19px;
+      background: linear-gradient(135deg, rgba(247, 214, 207, 0.85) 0%, rgba(242, 198, 190, 0.78) 100%);
+    }
+
+    .sketch-card-right {
+      border: 2px dashed #5d6a75;
+      border-radius: 21px 19px 22px 18px / 19px 22px 18px 20px;
+      background: linear-gradient(135deg, rgba(213, 224, 232, 0.85) 0%, rgba(196, 212, 224, 0.78) 100%);
+    }
+
+    .sketch-score-btn {
+      border: 2.5px solid var(--ink-color);
+      border-radius: 18px 20px 17px 19px / 19px 17px 20px 18px;
+      background-color: #fbf8f1;
+      box-shadow: 0 3px 0 rgba(70, 63, 58, 0.18);
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s, box-shadow 0.2s;
+    }
+
+    .sketch-score-btn:hover {
+      transform: translateY(-3px) scale(1.04);
+      background-color: #fff6e0;
+    }
+
+    .sketch-score-btn:active {
+      transform: translateY(1px) scale(0.97);
+    }
+
+    .sketch-score-btn.active {
+      background: linear-gradient(180deg, #ffd97d 0%, #f7be52 100%);
+      transform: translateY(-3px) scale(1.06);
+      box-shadow: 0 5px 10px rgba(247, 190, 82, 0.45), 0 3px 0 var(--ink-color);
+    }
+
+    .sketch-opt-btn {
+      border: 2.3px solid var(--ink-color);
+      border-radius: 18px 20px 17px 19px / 19px 17px 20px 18px;
+      background-color: #fbf8f1;
+      box-shadow: 0 3px 0 rgba(70, 63, 58, 0.16);
+      transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s, box-shadow 0.2s;
+    }
+
+    .sketch-opt-btn:hover {
+      transform: translateY(-1.5px);
+      background-color: #fff6e0;
+    }
+
+    .sketch-opt-btn:active {
+      transform: translateY(1.5px);
+      box-shadow: 0 1px 0 rgba(70, 63, 58, 0.16);
+    }
+
+    .sketch-opt-btn.active {
+      background: linear-gradient(180deg, #ffd97d 0%, #f7be52 100%);
+      box-shadow: 0 3px 8px rgba(247, 190, 82, 0.4), 0 2px 0 var(--ink-color);
+    }
+
+    .sketch-opt-btn i {
+      flex: none;
+      width: 20px;
+      height: 20px;
+      border: 2.2px solid var(--ink-color);
+      border-radius: 50%;
+      background: #fff;
+      transition: background 0.15s, box-shadow 0.15s;
+    }
+
+    .sketch-opt-btn.multi i {
+      border-radius: 6px;
+    }
+
+    .sketch-opt-btn.active i {
+      background: var(--ink-color);
+      box-shadow: inset 0 0 0 3.5px #ffd97d;
+    }
+
+    .sketch-input {
+      width: 6.5em;
+      flex: none;
+      font: 900 18px inherit;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-align: center;
+      border: 2.3px solid var(--ink-color);
+      border-radius: 16px;
+      box-shadow: 0 3px 0 rgba(70, 63, 58, 0.16);
+      padding: 0 8px;
+      background: #fbf8f1;
+      color: var(--ink-color);
+    }
+
+    .sketch-input:focus {
+      outline: 3px solid var(--ink-color);
+      outline-offset: 2px;
+    }
+
+    /* 紙張纖維紋理與水彩暈染背景 */
+    .storybook-canvas {
+      background-color: var(--paper-bg);
+      background-image:
+        radial-gradient(circle at 12% 6%, rgba(154, 183, 211, 0.55) 0%, rgba(154, 183, 211, 0.15) 26%, transparent 50%),
+        radial-gradient(circle at 88% 12%, rgba(173, 198, 220, 0.35) 0%, transparent 35%),
+        radial-gradient(circle at 82% 43%, rgba(164, 190, 214, 0.45) 0%, transparent 32%),
+        radial-gradient(circle at 25% 84%, rgba(156, 184, 210, 0.48) 0%, transparent 38%),
+        radial-gradient(circle at 75% 88%, rgba(162, 189, 214, 0.42) 0%, transparent 40%);
+      position: relative;
+      box-shadow: 0 18px 45px rgba(55, 48, 42, 0.18);
+    }
+
+    /* 細微紙張雜訊紋理 */
+    .paper-grain {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.38;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.28'/%3E%3C/svg%3E");
+      z-index: 1;
+    }
+
+    /* 文字排版輔助 */
+    .wb { word-break: keep-all; line-break: strict; overflow-wrap: break-word; }
+    .nb { white-space: nowrap; font-size: 0.9em; }
+
+    /* ==========================================================================
+       貓咪生物擬真卡通動畫關鍵影格 (Keyframes)
+       ========================================================================== */
+    @keyframes topCatBreathe {
+      0%, 100% { transform: translateY(0px) scaleY(1); }
+      50% { transform: translateY(-2.5px) scaleY(1.025); }
+    }
+    @keyframes topCatHeadBob {
+      0%, 100% { transform: rotate(0deg) translateY(0px); }
+      35% { transform: rotate(1.8deg) translateY(-1.5px); }
+      70% { transform: rotate(-1.5deg) translateY(-1px); }
+    }
+    @keyframes earTwitchLeft {
+      0%, 86%, 100% { transform: rotate(0deg); }
+      89% { transform: rotate(-12deg) scaleY(0.94); }
+      92% { transform: rotate(3deg); }
+      95% { transform: rotate(-7deg); }
+    }
+    @keyframes earTwitchRight {
+      0%, 42%, 100% { transform: rotate(0deg); }
+      45% { transform: rotate(13deg) scaleY(0.93); }
+      48% { transform: rotate(-2deg); }
+      51% { transform: rotate(6deg); }
+    }
+    @keyframes whiskerWiggle {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(2.5deg); }
+    }
+    @keyframes excitementLines {
+      0%, 100% { opacity: 0.35; transform: translate(0, 0) scale(0.92); }
+      50% { opacity: 1; transform: translate(-2px, -3px) scale(1.1); }
+    }
+    @keyframes pawTapLeft {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      40% { transform: translateY(-9px) rotate(-8deg); }
+      70% { transform: translateY(2px) rotate(3deg); }
+    }
+    @keyframes pawTapRight {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      40% { transform: translateY(-9px) rotate(8deg); }
+      70% { transform: translateY(2px) rotate(-3deg); }
+    }
+    @keyframes topCatTailWag {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(9deg); }
+    }
+    @keyframes sleepBreatheDeep {
+      0%, 100% { transform: scaleY(1) scaleX(1) translateY(0); }
+      45% { transform: scaleY(1.065) scaleX(0.985) translateY(-2.2px); }
+      55% { transform: scaleY(1.06) scaleX(0.988) translateY(-2px); }
+    }
+    @keyframes greyTailLazySway {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-11deg); }
+    }
+    @keyframes dreamEarTwitch {
+      0%, 72%, 100% { transform: rotate(0deg); }
+      75% { transform: rotate(10deg); }
+      78% { transform: rotate(0deg); }
+    }
+    @keyframes curledCatBreathe {
+      0%, 100% { transform: scaleY(1) scaleX(1); }
+      50% { transform: scaleY(1.06) scaleX(1.02); }
+    }
+    @keyframes curledTailTipFlick {
+      0%, 60%, 100% { transform: rotate(0deg); }
+      72% { transform: rotate(14deg); }
+      82% { transform: rotate(-5deg); }
+      90% { transform: rotate(8deg); }
+    }
+    @keyframes plantGentleSway {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(3.2deg); }
+    }
+    @keyframes floatZzz1 {
+      0% { opacity: 0; transform: translate(0, 4px) scale(0.6) rotate(-8deg); }
+      25% { opacity: 0.95; }
+      80% { opacity: 0.7; }
+      100% { opacity: 0; transform: translate(10px, -22px) scale(1.18) rotate(8deg); }
+    }
+    @keyframes floatZzz2 {
+      0% { opacity: 0; transform: translate(0, 4px) scale(0.55) rotate(6deg); }
+      30% { opacity: 0.9; }
+      80% { opacity: 0.6; }
+      100% { opacity: 0; transform: translate(15px, -26px) scale(1.22) rotate(-6deg); }
+    }
+    @keyframes floatZzz3 {
+      0% { opacity: 0; transform: translate(0, 2px) scale(0.5); }
+      35% { opacity: 0.85; }
+      100% { opacity: 0; transform: translate(18px, -30px) scale(1.25) rotate(10deg); }
+    }
+    @keyframes catHappyBounce {
+      0% { transform: scale(1); }
+      30% { transform: scale(1.08, 0.93) translateY(2px); }
+      60% { transform: scale(0.96, 1.05) translateY(-5px); }
+      80% { transform: scale(1.02, 0.98); }
+      100% { transform: scale(1); }
+    }
+    @keyframes purrVibrate {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-1.2px); }
+      75% { transform: translateX(1.2px); }
+    }
+    @keyframes popHeart {
+      0% { opacity: 0; transform: translateY(0) scale(0.4); }
+      25% { opacity: 1; transform: translateY(-12px) scale(1.1); }
+      100% { opacity: 0; transform: translateY(-46px) scale(0.95); }
+    }
+
+    .anim-top-body { transform-origin: 50% 90%; animation: topCatBreathe 3.2s ease-in-out infinite; }
+    .anim-top-head { transform-origin: 135px 78px; animation: topCatHeadBob 4.5s ease-in-out infinite; }
+    .anim-ear-l { transform-origin: 108px 46px; animation: earTwitchLeft 5.2s ease-in-out infinite; }
+    .anim-ear-r { transform-origin: 168px 52px; animation: earTwitchRight 6.4s ease-in-out infinite; }
+    .anim-whisker-l { transform-origin: 102px 74px; animation: whiskerWiggle 2.8s ease-in-out infinite; }
+    .anim-whisker-r { transform-origin: 168px 78px; animation: whiskerWiggle 2.8s ease-in-out infinite reverse; }
+    .anim-excite { transform-origin: 85px 38px; animation: excitementLines 1.8s ease-in-out infinite; }
+    .anim-top-tail { transform-origin: 196px 96px; animation: topCatTailWag 3.6s ease-in-out infinite; }
+
+    .top-cat-excited .anim-paw-l { transform-origin: 88px 98px; animation: pawTapLeft 0.55s ease-in-out 2; }
+    .top-cat-excited .anim-paw-r { transform-origin: 168px 102px; animation: pawTapRight 0.55s ease-in-out 0.15s 2; }
+    .top-cat-excited .anim-excite { animation: excitementLines 0.45s ease-in-out 4; }
+
+    .anim-grey-body { transform-origin: 105px 78px; animation: sleepBreatheDeep 3.8s ease-in-out infinite; }
+    .anim-grey-ear { transform-origin: 122px 32px; animation: dreamEarTwitch 7s ease-in-out infinite; }
+    .anim-grey-tail { transform-origin: 158px 66px; animation: greyTailLazySway 4.2s ease-in-out infinite; }
+
+    .anim-curled-body { transform-origin: 135px 86px; animation: curledCatBreathe 4.1s ease-in-out infinite; }
+    .anim-curled-tail { transform-origin: 105px 76px; animation: curledTailTipFlick 5.5s ease-in-out infinite; }
+    .anim-plant { transform-origin: 36px 76px; animation: plantGentleSway 5s ease-in-out infinite; }
+
+    .zzz-1 { animation: floatZzz1 3.2s ease-out infinite; }
+    .zzz-2 { animation: floatZzz2 3.2s ease-out 1.05s infinite; }
+    .zzz-3 { animation: floatZzz3 3.2s ease-out 2.1s infinite; }
+
+    .cat-interactive { cursor: pointer; transition: filter 0.2s ease; }
+    .cat-interactive:hover { filter: drop-shadow(0 4px 8px rgba(235, 165, 95, 0.35)); }
+    .cat-bounce { animation: catHappyBounce 0.55s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .cat-purring { animation: purrVibrate 0.12s linear infinite; }
+
+    .floating-reaction {
+      position: absolute;
+      pointer-events: none;
+      z-index: 50;
+      font-weight: 800;
+      animation: popHeart 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      text-shadow: 0 2px 0 #fff, 0 -1px 0 #fff, 1px 0 0 #fff, -1px 0 0 #fff;
+    }
+
+    body.wand-mode, body.wand-mode * { cursor: none !important; }
+    @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+
+  <!-- 逗貓棒跟隨游標物件 -->
+  <div id="catWandCursor" class="fixed pointer-events-none z-50 hidden" style="transform: translate(-12px, -12px);">
+    <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+      <path d="M56 58 L24 26" stroke="#8c6239" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M24 26 Q14 20 12 12" stroke="#463f3a" stroke-width="1.5" stroke-dasharray="2 2"/>
+      <circle cx="14" cy="15" r="3.5" fill="#ffd166" stroke="#463f3a" stroke-width="1.5"/>
+      <path d="M12 12 C4 6, 2 14, 10 15 Z" fill="#f28482" stroke="#463f3a" stroke-width="1.5"/>
+      <path d="M12 12 C8 2, 16 2, 14 11 Z" fill="#84a59d" stroke="#463f3a" stroke-width="1.5"/>
+    </svg>
+  </div>
+
+  <!-- 主水彩繪本容器 -->
+  <main id="appContainer" class="storybook-canvas w-full max-w-[460px] rounded-[34px] px-4 sm:px-5 pt-4 pb-6 overflow-hidden select-none">
+    <div class="paper-grain rounded-[34px]"></div>
+
+    <!-- 頂部狀態列：題數進度條 + 互動小工具 + 藍色貓腳印 -->
+    <header class="relative z-20 flex items-center justify-between gap-2 mb-2">
+      <div class="flex items-center gap-2.5 flex-1">
+        <div id="progressBadge" class="bg-[#463f3a] text-[#faf6ee] text-sm sm:text-base font-bold px-3.5 py-1 rounded-full tracking-wider shadow-sm whitespace-nowrap hidden"></div>
+        <div id="progressTrack" class="flex-1 max-w-[165px] h-4 bg-[#fbf8f1] sketch-pill p-[2px] overflow-hidden">
+          <div id="progressBarFill" class="h-full bg-[#9bb8d3] rounded-full transition-all duration-500 ease-out" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <!-- 音效與逗貓棒互動按鈕 -->
+      <div class="flex items-center gap-1.5 mr-1">
+        <button id="soundToggleBtn" type="button" title="切換貓咪呼嚕與喵叫音效" class="w-8 h-8 rounded-full bg-[#fbf8f1]/90 border-2 border-[#463f3a] flex items-center justify-center text-sm hover:scale-110 active:scale-95 transition shadow-sm">
+          🔊
+        </button>
+        <button id="wandToggleBtn" type="button" title="開啟/關閉逗貓棒模式" class="w-8 h-8 rounded-full bg-[#fbf8f1]/90 border-2 border-[#463f3a] flex items-center justify-center text-sm hover:scale-110 active:scale-95 transition shadow-sm">
+          🪶
+        </button>
+      </div>
+
+      <!-- 右上角水彩藍貓腳印 -->
+      <svg class="w-8 h-8 text-[#8fb0ce] opacity-90 shrink-0 transform rotate-12" viewBox="0 0 40 40" fill="currentColor">
+        <ellipse cx="20" cy="26" rx="7.5" ry="6"/>
+        <circle cx="10.5" cy="18" r="3.2"/>
+        <circle cx="16.5" cy="13.5" r="3.4"/>
+        <circle cx="23.5" cy="13.5" r="3.4"/>
+        <circle cx="29.5" cy="18" r="3.2"/>
+      </svg>
+    </header>
+
+    <!-- 第一隻貓咪：趴在主卡片頂部邊緣的橘白虎斑貓 -->
+    <div class="relative z-30 flex justify-end pr-2 sm:pr-4 -mb-[34px] pointer-events-none">
+      <div id="topCatWrapper" class="cat-interactive pointer-events-auto relative w-[225px] h-[118px]" title="點點我！摸摸橘白貓">
+        <svg id="topCatSvg" viewBox="0 0 230 122" class="w-full h-full overflow-visible">
+          <g class="anim-excite">
+            <path d="M84 42 L72 24" stroke="#f2b84b" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M84 42 L72 24" stroke="#463f3a" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="14 4"/>
+            <path d="M72 48 L56 37" stroke="#f2b84b" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M72 48 L56 37" stroke="#463f3a" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="12 4"/>
+          </g>
+          <g class="anim-top-tail">
+            <path d="M188 94 C205 84, 214 96, 206 108 L184 108 Z" fill="#d99352" stroke="#463f3a" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M196 90 C200 94, 201 98, 198 102" stroke="#8c5327" stroke-width="2.2" stroke-linecap="round"/>
+          </g>
+          <g class="anim-top-body">
+            <path d="M78 104 C82 82, 108 75, 138 76 C168 77, 190 85, 193 105 Z" fill="#faf4e8" stroke="#463f3a" stroke-width="2.3" stroke-linejoin="round"/>
+            <path d="M162 80 C178 82, 189 90, 191 103 L170 103 C168 92, 165 85, 162 80 Z" fill="#d99352"/>
+            <g class="anim-top-head">
+              <g class="anim-ear-l">
+                <path d="M98 52 L106 16 L130 41 Z" fill="#d99352" stroke="#463f3a" stroke-width="2.3" stroke-linejoin="round"/>
+                <path d="M104 46 L108 24 L123 40 Z" fill="#f4b8b0"/>
+              </g>
+              <g class="anim-ear-r">
+                <path d="M150 43 L182 22 L176 58 Z" fill="#d99352" stroke="#463f3a" stroke-width="2.3" stroke-linejoin="round"/>
+                <path d="M155 44 L176 29 L172 52 Z" fill="#f4b8b0"/>
+              </g>
+              <path d="M90 66 C88 46, 112 36, 138 38 C166 40, 184 53, 181 74 C178 93, 155 100, 132 98 C108 96, 92 85, 90 66 Z" fill="#faf4e8" stroke="#463f3a" stroke-width="2.4"/>
+              <path d="M102 45 C115 37, 134 37, 145 39 C142 52, 137 59, 133 61 C128 56, 125 49, 122 45 C116 51, 108 55, 96 56 C97 51, 99 48, 102 45 Z" fill="#d99352"/>
+              <path d="M153 42 C168 46, 179 56, 180 68 C168 67, 157 63, 150 56 C151 50, 152 46, 153 42 Z" fill="#d99352"/>
+              <path d="M126 39 L125 48 M134 39 L133 50 M141 40 L139 49" stroke="#995b2b" stroke-width="2" stroke-linecap="round"/>
+              <path d="M94 63 L103 64 M93 69 L102 69" stroke="#995b2b" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M178 66 L169 66 M177 72 L168 71" stroke="#995b2b" stroke-width="1.8" stroke-linecap="round"/>
+              <g id="topCatEyesClosed">
+                <path d="M108 65 Q116 58 124 65" fill="none" stroke="#463f3a" stroke-width="2.6" stroke-linecap="round"/>
+                <path d="M144 68 Q152 61 160 69" fill="none" stroke="#463f3a" stroke-width="2.6" stroke-linecap="round"/>
+              </g>
+              <g id="topCatEyesOpen" class="hidden">
+                <ellipse cx="116" cy="63" rx="5.5" ry="6.2" fill="#463f3a"/>
+                <circle cx="114.2" cy="61" r="2" fill="#ffffff"/>
+                <ellipse cx="152" cy="66" rx="5.5" ry="6.2" fill="#463f3a"/>
+                <circle cx="150.2" cy="64" r="2" fill="#ffffff"/>
+              </g>
+              <ellipse cx="106" cy="73" rx="6" ry="3.2" fill="#f3a69e" opacity="0.65"/>
+              <ellipse cx="161" cy="76" rx="6" ry="3.2" fill="#f3a69e" opacity="0.65"/>
+              <path d="M131 69 L137 69 L134 73 Z" fill="#e58c82" stroke="#463f3a" stroke-width="1.4" stroke-linejoin="round"/>
+              <path d="M125 76 Q130 81 134 75 Q138 81 143 77" fill="none" stroke="#463f3a" stroke-width="2.1" stroke-linecap="round"/>
+              <g class="anim-whisker-l">
+                <path d="M96 71 L76 68" stroke="#463f3a" stroke-width="1.7" stroke-linecap="round"/>
+                <path d="M95 76 L75 78" stroke="#463f3a" stroke-width="1.7" stroke-linecap="round"/>
+              </g>
+              <g class="anim-whisker-r">
+                <path d="M174 75 L194 74" stroke="#463f3a" stroke-width="1.7" stroke-linecap="round"/>
+                <path d="M173 80 L192 84" stroke="#463f3a" stroke-width="1.7" stroke-linecap="round"/>
+              </g>
+            </g>
+          </g>
+          <g class="anim-paw-l">
+            <ellipse cx="83" cy="101" rx="14" ry="10.5" transform="rotate(-12 83 101)" fill="#fdfaf2" stroke="#463f3a" stroke-width="2.4"/>
+            <path d="M77 105 L79 99 M84 106 L85 100" stroke="#463f3a" stroke-width="1.8" stroke-linecap="round"/>
+          </g>
+          <g class="anim-paw-r">
+            <ellipse cx="169" cy="106" rx="14" ry="10.5" transform="rotate(14 169 106)" fill="#fdfaf2" stroke="#463f3a" stroke-width="2.4"/>
+            <path d="M164 110 L165 104 M171 111 L171 105" stroke="#463f3a" stroke-width="1.8" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- 主測驗白紙卡片容器 -->
+    <section id="appCard" class="relative z-20 bg-[#fcf9f2]/95 sketch-box px-4 sm:px-5 pt-6 pb-5"></section>
+
+    <!-- 底部小盆栽、蜷縮橘白貓與導覽按鈕 -->
+    <footer class="relative z-20 mt-2 pt-[68px]">
+      <div class="absolute top-1 left-0 right-0 flex items-end justify-between px-1 pointer-events-none">
+        <div id="bottomCatWrapper" class="cat-interactive pointer-events-auto relative w-[250px] h-[92px]" title="點點熟睡中的橘白貓咪，看牠翻身呼嚕">
+          <svg id="bottomCatSvg" viewBox="0 0 260 96" class="w-full h-full overflow-visible">
+            <ellipse cx="115" cy="86" rx="108" ry="6" fill="#9eb9d2" opacity="0.45"/>
+            <g>
+              <g class="anim-plant">
+                <path d="M35 66 Q33 48 25 38" stroke="#536b47" stroke-width="2" fill="none"/>
+                <path d="M36 66 Q38 45 48 34" stroke="#536b47" stroke-width="2" fill="none"/>
+                <path d="M36 66 Q36 42 36 28" stroke="#536b47" stroke-width="2" fill="none"/>
+                <path d="M26 42 C16 39, 14 31, 24 31 C29 31, 31 37, 26 42 Z" fill="#7fa36b" stroke="#463f3a" stroke-width="1.8"/>
+                <path d="M36 33 C29 24, 34 15, 40 21 C44 25, 41 31, 36 33 Z" fill="#8fb379" stroke="#463f3a" stroke-width="1.8"/>
+                <path d="M45 39 C47 30, 56 28, 56 36 C56 42, 49 43, 45 39 Z" fill="#739660" stroke="#463f3a" stroke-width="1.8"/>
+              </g>
+              <polygon points="24,66 48,66 44,85 28,85" fill="#d9cbb8" stroke="#463f3a" stroke-width="2" stroke-linejoin="round"/>
+              <rect x="22" y="62" width="28" height="5.5" rx="2.5" fill="#e6d9c6" stroke="#463f3a" stroke-width="2"/>
+            </g>
+            <g fill="#463f3a" font-family="'Zen Maru Gothic', sans-serif" font-weight="900">
+              <text x="155" y="39" font-size="13" class="zzz-1">z</text>
+              <text x="167" y="29" font-size="16" class="zzz-2">z</text>
+              <text x="180" y="19" font-size="19" class="zzz-3">Z</text>
+            </g>
+            <g class="anim-curled-body">
+              <path d="M56 83 C52 60, 74 41, 108 42 C138 43, 156 56, 166 73 C172 82, 162 86, 145 86 L66 86 C59 86, 56 84, 56 83 Z" fill="#faf5eb" stroke="#463f3a" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M62 67 C68 47, 94 41, 122 44 C126 53, 121 63, 108 66 C92 69, 75 68, 62 67 Z" fill="#d99352"/>
+              <path d="M84 44 C86 50, 86 55, 84 59 M98 43 C100 50, 99 55, 97 59 M111 45 C112 51, 111 56, 109 59" stroke="#995b2b" stroke-width="2.2" stroke-linecap="round"/>
+              <g class="anim-curled-tail">
+                <path d="M64 76 C58 84, 78 88, 105 85 C116 84, 122 79, 116 75 C110 72, 92 76, 74 75 Z" fill="#d99352" stroke="#463f3a" stroke-width="2.1" stroke-linejoin="round"/>
+                <path d="M107 76 C115 74, 120 79, 114 83 C109 85, 105 84, 104 82 Z" fill="#faf5eb"/>
+              </g>
+              <g>
+                <path d="M123 53 L125 34 L138 47 Z" fill="#d99352" stroke="#463f3a" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M126 50 L127 39 L135 47 Z" fill="#f3b6b0"/>
+                <path d="M153 48 L168 35 L167 55 Z" fill="#d99352" stroke="#463f3a" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M156 48 L165 40 L164 52 Z" fill="#f3b6b0"/>
+                <path d="M117 65 C116 51, 130 44, 146 45 C163 46, 174 55, 172 68 C170 80, 156 85, 142 84 C127 83, 118 76, 117 65 Z" fill="#faf5eb" stroke="#463f3a" stroke-width="2.1"/>
+                <path d="M122 52 C129 45, 139 44, 145 45 C143 54, 136 60, 119 61 C120 57, 121 54, 122 52 Z" fill="#d99352"/>
+                <path d="M148 45 C159 46, 169 52, 171 62 C160 61, 152 55, 148 45 Z" fill="#d99352"/>
+                <path d="M128 65 Q134 69 140 65" fill="none" stroke="#463f3a" stroke-width="2.1" stroke-linecap="round"/>
+                <path d="M151 66 Q157 70 163 66" fill="none" stroke="#463f3a" stroke-width="2.1" stroke-linecap="round"/>
+                <path d="M143 68 L148 68 L145.5 71 Z" fill="#e58c82"/>
+                <path d="M141 73 Q143.5 75.5 145.5 72.5 Q147.5 75.5 150 73" fill="none" stroke="#463f3a" stroke-width="1.7" stroke-linecap="round"/>
+                <path d="M120 68 L108 67 M120 72 L109 74" stroke="#463f3a" stroke-width="1.4" stroke-linecap="round"/>
+                <path d="M169 69 L181 68 M169 73 L180 75" stroke="#463f3a" stroke-width="1.4" stroke-linecap="round"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <svg class="w-8 h-8 text-[#8fb0ce] opacity-90 mb-3 mr-1 transform -rotate-12" viewBox="0 0 40 40" fill="currentColor">
+          <ellipse cx="20" cy="26" rx="7.5" ry="6"/>
+          <circle cx="10.5" cy="18" r="3.2"/>
+          <circle cx="16.5" cy="13.5" r="3.4"/>
+          <circle cx="23.5" cy="13.5" r="3.4"/>
+          <circle cx="29.5" cy="18" r="3.2"/>
+        </svg>
+      </div>
+
+      <svg class="w-full h-3 -mb-1.5 text-[#463f3a]" viewBox="0 0 420 12" preserveAspectRatio="none">
+        <path d="M0 8 Q110 2 210 7 T420 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+
+      <div id="navRow" class="grid grid-cols-2 gap-3.5 pt-2"></div>
+    </footer>
+  </main>
+
+<script>
+/* ===== 設定：填入 Supabase 專案資訊（anon key 可公開，安全性由 RLS 控制）===== */
+const SUPABASE_URL = "https://vuoobrmvoliugpfueqop.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZ1b29icm12b2xpdWdwZnVlcW9wIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1NjExMTMsImV4cCI6MjExMjEzNzExM30.obSbMsA66Fv4guV0qAShfcwaBEBefIq3sAzVyML15C8";
+const DELAY = 700; // 選完答案後自動跳題的等待時間（毫秒）
+
+/* ===== 題目資料（題幹文字與原問卷一致）===== */
+const S = {
+A:["區段 A：個人風格簡易測驗（MBTI）","說明：請依照您平時最自然的反應與習慣評分（1～2 分偏向左側描述，3 分為中間／視情況而定，4～5 分偏向右側描述）。即使沒做過 MBTI 測驗也可直接作答。","#bdd0e0"],
+B:["區段 B：情境錨點與組員背景","說明：接下來請回想您「最近一次」3 人以上的小組合作（例如課堂報告、專題、社團活動或比賽），後面的題目皆請針對「那一次合作經驗」作答。","#f7dc8f"],
+C:["區段 C：組員風格輪廓與互動角色（免猜測 MBTI 類型）","說明：請回想那次合作中，「互動最順暢」與「互動最容易卡關／有摩擦」的組員（可各選 1 位，若無明顯卡關可只填互動最順暢的一位），勾選他較貼近的相處特徵（不確定可勾「不確定」）：","#c3e6cd"],
+D:["區段 D：團隊帶領經驗（僅限擔任組長／召集人者填答）","說明：請回想您在那次合作中帶領團隊的實際狀況。\n（1 = 非常不同意 ～ 5 = 非常同意）","#f4c2c2"],
+E:["區段 E：對組長或主管的期待","說明：如果由組長或主管帶領團隊，您偏好哪一種帶領方式？請在 1～5 分中選出最符合您的位置（3 分代表沒有特別偏好）。","#d3c6ee"]};
+const AG=["非常|不同意","不同意","普通","同意","非常|同意"];
+const an=(id,sec,t,l,r,mid)=>({id,sec,t,type:"anchor",l,r,mid:mid||"中間"});
+const ag=(id,sec,t)=>({id,sec,t,type:"agree",F:1});
+const ch=(id,sec,t,o,x={})=>({id,sec,t,type:"choice",o,...x});
+const hint="（1 = 全都不認識 ～ 5 = 全都很熟）";
+const SM="互動最順暢的組員";
+const Q=[
+an("A1","A","1. 能量來源傾向（E / I）","1（與人互動能讓我充電，喜歡邊討論邊想）","5（獨處能讓我充電，習慣自己想好再說）"),
+an("A2","A","2. 資訊接收偏好（S / N）","1（重視具體細節、實際步驟與既有經驗）","5（重視大方向、創意發想與未來可能性）"),
+an("A3","A","3. 決策判斷方式（T / F）","1（做決定時重視客觀邏輯、公平與效率）","5（做決定時重視人際和諧與他人感受）"),
+an("A4","A","4. 處事態度與節奏（J / P）","1（喜歡計畫明確、按部就班提早完成）","5（喜歡保留彈性、隨狀況調整或最後衝刺）"),
+ch("A5","A","5. 您先前是否曾測過 MBTI？是透過什麼方式得知？（單選）",["正式施測（官方或付費）","網路免費測驗","自己對照描述判斷","沒測過／不清楚自己的類型"]),
+{id:"B1",sec:"B",t:"1. 本次合作過程中和您互動最順暢的組員，於合作之前，對該組員的熟悉程度?",h:hint,type:"num",lo:"全都|不認識",hi:"全都|很熟"},
+{id:"B2",sec:"B",t:"2. 本次合作過程中和您最容易卡關或產生摩擦的的組員，於合作之前，對該組員的熟悉程度?",h:hint,type:"num",lo:"全都|不認識",hi:"全都|很熟"},
+ch("C1","C","1.溝通與思考節奏：",["偏先聊邊想／外向互動","偏先想好再說／內向沉穩","不確定"],{sub:SM}),
+ch("C2","C","2.看待任務的角度：",["偏重細節與落地執行","偏重構想與大方向","不確定"],{sub:SM}),
+ch("C3","C","3.決策與推進習慣：",["偏重邏輯與計畫進度","偏重氛圍與彈性調整","不確定"],{sub:SM}),
+ch("C4","C","4.進度排程方式：",["偏重事先排程計畫","偏重視情況彈性調整","不確定"],{sub:SM}),
+ch("C5","C","5.在合作的互動中我覺得合作起來最流暢的部分（可複選）：",["1溝通與思考節奏","2看待任務的角度","3決策與推進習慣","4進度排程方式"],{sub:SM,type:"multi"}),
+ch("C6","C","我們主要卡關的地方（可複選）：",["溝通方式或頻率不同","對細節或大方向的重視程度不同","決策標準不同（重邏輯／重感受）","時間與進度控管節奏不同","幾乎沒有卡關"],{sub:"互動最容易卡關或產生摩擦的組員（若無可跳過）",type:"multi",excl:4,opt:1}),
+{id:"C7",sec:"C",t:"記得此位與您最合的MBTI為何？",sub:"選填：",type:"recall",opt:1},
+{id:"C8",sec:"C",t:"記得此位與您最容易產生摩擦的MBTI為何？",sub:"選填：",type:"recall",opt:1},
+ch("ROLE","D","您在那次合作中是否擔任組長／召集人？",["是","否"]),
+ag("D1","D","1. 分配任務時，我會刻意依據組員的強項與性格偏好來安排工作。"),
+ag("D2","D","2. 合作過程中，我會配合不同組員的習慣，調整聯絡方式、回饋語氣或內部死線。"),
+ag("D3","D","3. 我會透過平時觀察、直接詢問或參考性格測驗（如 MBTI），主動去了解組員的做事風格，使自己更容易帶領小組"),
+an("E1","E","1. 交代任務時","1（強烈希望給明確範例、格式與步驟）","5（強烈希望只給目標方向，讓我自由發揮）","無偏好"),
+an("E2","E","2. 需要討論時","1（強烈希望直接開會／語音現場討論）","5（強烈希望會前先給文字議程與資料，準備後再談）","無偏好"),
+an("E3","E","3. 管理進度時","1（強烈希望中途設多個檢查點定期回報）","5（強烈希望只定最終死線，過程自己安排）","無偏好"),
+an("E4","E","4. 給予負面回饋時","1（強烈希望直接指出問題與改法）","5（強烈希望先肯定做得好的部分，再提建議）","無偏好")
+];
+
+/* ===== 文字排版：半形符號、括號不拆行、依詞語斷行 ===== */
+const SEG=Intl.Segmenter?new Intl.Segmenter("zh-Hant",{granularity:"word"}):null;
+if(SEG)document.body.classList.add("wb");
+const CJK=/[\u3400-\u9fff]/;
+function wb(t){
+  if(!SEG)return t;let out="",prev="";
+  for(const{segment:g}of SEG.segment(t)){
+    if(prev&&!/^[\s\u00a0，。、？！；:：」』)]/.test(g)&&!/[\s\u00a0「『(]$/.test(prev)&&((CJK.test(prev)&&CJK.test(g))||/[，、；]$/.test(prev)))out+="<wbr>";
+    out+=g;prev=g;
+  }
+  return out;
+}
+function fmt(s){
+  s=s.replace(/\n/g," ").replace(/\s*=\s*/g,"=").replace(/\s*～\s*/g,"~").replace(/／/g,"/").replace(/：\s*/g,": ").replace(/。\s*$/,"").trim();
+  s=s.replace(/([A-Za-z0-9]) +(?=[\u3400-\u9fff])/g,"$1\u00a0").replace(/([\u3400-\u9fff]) +(?=[A-Za-z0-9])/g,"$1\u00a0");
+  s=s.replace(/ *[（(]([^）)]*)[）)] */g,(m,inn,off,str)=>{const rest=str.slice(off+m.length);return(off?" ":"")+"\u0001"+inn+"\u0002"+((!rest||/^[，。、？！；:：」』]/.test(rest))?"":" ")});
+  return s.split(/(\u0001[^\u0002]*\u0002)/).map(p=>p[0]==="\u0001"?`<span class="nb">(${wb(p.slice(1,-1))})</span>`:wb(p)).join("");
+}
+function fit(){
+  document.querySelectorAll(".fl").forEach(e=>{
+    e.removeAttribute("data-one");e.style.fontSize="";e.style.whiteSpace="";
+    if(!e.textContent.trim())return;
+    e.style.whiteSpace="nowrap";
+    const min=+e.dataset.min||12;let fs=parseFloat(getComputedStyle(e).fontSize);
+    while(e.scrollWidth>e.clientWidth+.5&&fs>min){fs-=.5;e.style.fontSize=fs+"px"}
+    if(e.scrollWidth>e.clientWidth+.5){e.style.fontSize="";e.style.whiteSpace=""}else e.setAttribute("data-one","1");
+  });
+  document.querySelectorAll(".nb").forEach(n=>{
+    if(n.closest("[data-one]"))return;
+    n.style.fontSize="";n.style.whiteSpace="";
+    const p=n.parentElement,cs=getComputedStyle(p),av=p.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),min=n.closest("h2")?13:11;
+    let fs=parseFloat(getComputedStyle(n).fontSize);
+    while(n.getBoundingClientRect().width>av&&fs>min){fs-=.5;n.style.fontSize=fs+"px"}
+    if(n.getBoundingClientRect().width>av)n.style.whiteSpace="normal";
+  });
+}
+addEventListener("resize",fit);
+if(document.fonts)document.fonts.ready.then(fit);
+
+/* ===== Web Audio API 輕柔貓叫聲與呼嚕聲合成器 (來自 mbti (2).html) ===== */
+class CatSoundEngine {
+  constructor() { this.enabled = true; this.ctx = null; }
+  init() {
+    if (!this.ctx) {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (AudioCtx) this.ctx = new AudioCtx();
+    }
+    if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+  }
+  playMeow(pitchBase = 520) {
+    if (!this.enabled) return; this.init(); if (!this.ctx) return;
+    const now = this.ctx.currentTime, osc = this.ctx.createOscillator(), gain = this.ctx.createGain(), filter = this.ctx.createBiquadFilter();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(pitchBase * 0.85, now);
+    osc.frequency.exponentialRampToValueAtTime(pitchBase * 1.28, now + 0.14);
+    osc.frequency.exponentialRampToValueAtTime(pitchBase * 0.92, now + 0.42);
+    filter.type = 'bandpass'; filter.frequency.setValueAtTime(1100, now); filter.Q.setValueAtTime(2.5, now);
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(0.14, now + 0.06);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+    osc.connect(filter); filter.connect(gain); gain.connect(this.ctx.destination);
+    osc.start(now); osc.stop(now + 0.46);
+  }
+  playPurr() {
+    if (!this.enabled) return; this.init(); if (!this.ctx) return;
+    const now = this.ctx.currentTime, osc = this.ctx.createOscillator(), lfo = this.ctx.createOscillator(), lfoGain = this.ctx.createGain(), mainGain = this.ctx.createGain();
+    osc.type = 'sine'; osc.frequency.setValueAtTime(58, now);
+    lfo.type = 'sine'; lfo.frequency.setValueAtTime(26, now); lfoGain.gain.setValueAtTime(0.06, now);
+    mainGain.gain.setValueAtTime(0.001, now);
+    mainGain.gain.linearRampToValueAtTime(0.08, now + 0.15);
+    mainGain.gain.exponentialRampToValueAtTime(0.001, now + 0.95);
+    lfo.connect(lfoGain); lfoGain.connect(mainGain.gain); osc.connect(mainGain); mainGain.connect(this.ctx.destination);
+    osc.start(now); lfo.start(now); osc.stop(now + 0.98); lfo.stop(now + 0.98);
+  }
+  playPop() {
+    if (!this.enabled) return; this.init(); if (!this.ctx) return;
+    const now = this.ctx.currentTime, osc = this.ctx.createOscillator(), gain = this.ctx.createGain();
+    osc.type = 'sine'; osc.frequency.setValueAtTime(380, now); osc.frequency.exponentialRampToValueAtTime(620, now + 0.07);
+    gain.gain.setValueAtTime(0.08, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+    osc.connect(gain); gain.connect(this.ctx.destination);
+    osc.start(now); osc.stop(now + 0.09);
+  }
+}
+const soundEngine = new CatSoundEngine();
+
+/* ===== 貓咪互動與逗貓棒邏輯 ===== */
+const appContainer = document.getElementById('appContainer');
+const topCatWrapper = document.getElementById('topCatWrapper');
+const topCatEyesClosed = document.getElementById('topCatEyesClosed');
+const topCatEyesOpen = document.getElementById('topCatEyesOpen');
+const bottomCatWrapper = document.getElementById('bottomCatWrapper');
+let wandMode = false;
+
+function spawnReactionBubble(targetEl, text, color = '#e06d53') {
+  if (!targetEl) return;
+  const rect = targetEl.getBoundingClientRect();
+  const containerRect = appContainer.getBoundingClientRect();
+  const bubble = document.createElement('div');
+  bubble.className = 'floating-reaction text-sm sm:text-base';
+  bubble.textContent = text;
+  bubble.style.color = color;
+  bubble.style.left = `${rect.left - containerRect.left + rect.width * (0.3 + Math.random() * 0.4)}px`;
+  bubble.style.top = `${rect.top - containerRect.top + 8}px`;
+  appContainer.appendChild(bubble);
+  setTimeout(() => bubble.remove(), 1350);
+}
+
+let topCatTimer = null;
+function triggerTopCatExcited(customText = null) {
+  topCatWrapper.classList.remove('cat-bounce', 'top-cat-excited');
+  void topCatWrapper.offsetWidth;
+  topCatWrapper.classList.add('cat-bounce', 'top-cat-excited');
+  topCatEyesClosed.classList.add('hidden');
+  topCatEyesOpen.classList.remove('hidden');
+  const phrases = ['喵嗚～♪', '好耶！🐾', '呼嚕嚕♡', '拍拍框線！'];
+  spawnReactionBubble(topCatWrapper, customText || phrases[Math.floor(Math.random() * phrases.length)], '#d97724');
+  soundEngine.playMeow(560);
+  clearTimeout(topCatTimer);
+  topCatTimer = setTimeout(() => {
+    topCatEyesOpen.classList.add('hidden');
+    topCatEyesClosed.classList.remove('hidden');
+    topCatWrapper.classList.remove('top-cat-excited');
+  }, 1300);
+}
+
+let greyCatTimer = null;
+function triggerGreyCatReaction(customText = null) {
+  const greyCatWrapper = document.getElementById('greyCatWrapper');
+  if (!greyCatWrapper) return triggerTopCatExcited(customText);
+  const greyCatEyesSleep = document.getElementById('greyCatEyesSleep');
+  const greyCatEyesWake = document.getElementById('greyCatEyesWake');
+  greyCatWrapper.classList.remove('cat-bounce');
+  void greyCatWrapper.offsetWidth;
+  greyCatWrapper.classList.add('cat-bounce', 'cat-purring');
+  greyCatEyesSleep.classList.add('hidden');
+  greyCatEyesWake.classList.remove('hidden');
+  const phrases = ['唔喵...Zzz', '好舒服～♡', '呼嚕嚕...', '再睡五分鐘...'];
+  spawnReactionBubble(greyCatWrapper, customText || phrases[Math.floor(Math.random() * phrases.length)], '#5a7691');
+  soundEngine.playPurr();
+  clearTimeout(greyCatTimer);
+  greyCatTimer = setTimeout(() => {
+    const gw = document.getElementById('greyCatWrapper');
+    if (!gw) return;
+    document.getElementById('greyCatEyesWake')?.classList.add('hidden');
+    document.getElementById('greyCatEyesSleep')?.classList.remove('hidden');
+    gw.classList.remove('cat-purring');
+  }, 1500);
+}
+
+let bottomCatTimer = null;
+function triggerBottomCatReaction(customText = null) {
+  bottomCatWrapper.classList.remove('cat-bounce');
+  void bottomCatWrapper.offsetWidth;
+  bottomCatWrapper.classList.add('cat-bounce', 'cat-purring');
+  const phrases = ['呼嚕嚕～💤', '暖洋洋♡', '翻個身～', '喵嗯...'];
+  spawnReactionBubble(bottomCatWrapper, customText || phrases[Math.floor(Math.random() * phrases.length)], '#c96f32');
+  soundEngine.playPurr();
+  clearTimeout(bottomCatTimer);
+  bottomCatTimer = setTimeout(() => bottomCatWrapper.classList.remove('cat-purring'), 1400);
+}
+
+topCatWrapper.addEventListener('click', () => triggerTopCatExcited());
+bottomCatWrapper.addEventListener('click', () => triggerBottomCatReaction());
+
+let lastWandTrigger = 0;
+function bindWandHover(el, fn) {
+  if (!el) return;
+  el.addEventListener('mouseenter', () => {
+    if (!wandMode) return;
+    const now = Date.now();
+    if (now - lastWandTrigger > 900) { lastWandTrigger = now; fn(); }
+  });
+}
+bindWandHover(topCatWrapper, () => triggerTopCatExcited('抓到羽毛了！🐾'));
+bindWandHover(bottomCatWrapper, () => triggerBottomCatReaction('尾巴勾勾～♡'));
+
+document.getElementById('soundToggleBtn').addEventListener('click', (e) => {
+  soundEngine.enabled = !soundEngine.enabled;
+  e.currentTarget.textContent = soundEngine.enabled ? '🔊' : '🔇';
+  if (soundEngine.enabled) soundEngine.playMeow(600);
+});
+const wandToggleBtn = document.getElementById('wandToggleBtn');
+const catWandCursor = document.getElementById('catWandCursor');
+wandToggleBtn.addEventListener('click', () => {
+  wandMode = !wandMode;
+  document.body.classList.toggle('wand-mode', wandMode);
+  catWandCursor.classList.toggle('hidden', !wandMode);
+  wandToggleBtn.classList.toggle('bg-[#ffd369]', wandMode);
+  if (wandMode) triggerTopCatExcited('哇！是逗貓棒！✨');
+});
+window.addEventListener('mousemove', (e) => {
+  if (!wandMode) return;
+  catWandCursor.style.left = `${e.clientX}px`;
+  catWandCursor.style.top = `${e.clientY}px`;
+});
+
+/* ===== 灰白虎斑貓 SVG 產生器 ===== */
+const GREY_CAT_HTML = `
+<div id="greyCatWrapper" class="cat-interactive absolute -top-[68px] right-0 sm:right-1 z-30 w-[168px] h-[88px]" title="噓～灰貓正在打瞌睡，輕輕點牠試試看">
+  <svg id="greyCatSvg" viewBox="0 0 185 95" class="w-full h-full overflow-visible">
+    <g fill="#463f3a" font-family="'Zen Maru Gothic', sans-serif" font-weight="900">
+      <text x="144" y="34" font-size="13" class="zzz-1">z</text>
+      <text x="155" y="25" font-size="16" class="zzz-2">z</text>
+      <text x="167" y="15" font-size="19" class="zzz-3">Z</text>
+    </g>
+    <g class="anim-grey-tail">
+      <path d="M150 68 C168 62, 179 71, 173 80 C168 86, 154 83, 146 79 Z" fill="#8d8b8e" stroke="#463f3a" stroke-width="2.1" stroke-linejoin="round"/>
+      <path d="M167 67 C175 68, 178 75, 172 80" fill="#faf7f0"/>
+    </g>
+    <g class="anim-grey-body">
+      <path d="M44 82 C46 58, 72 48, 108 49 C138 50, 156 62, 156 82 Z" fill="#8d8b8e" stroke="#463f3a" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M98 50 C101 56, 103 61, 102 65 M112 50 C115 57, 116 62, 115 66 M125 53 C127 59, 128 63, 127 67" stroke="#575558" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M52 82 C65 76, 125 76, 146 82 Z" fill="#faf7f0"/>
+      <g>
+        <path d="M64 46 L68 20 L86 38 Z" fill="#8d8b8e" stroke="#463f3a" stroke-width="2.1" stroke-linejoin="round"/>
+        <path d="M68 42 L70 26 L82 38 Z" fill="#e8b4b4"/>
+        <g class="anim-grey-ear">
+          <path d="M106 38 L127 19 L126 47 Z" fill="#8d8b8e" stroke="#463f3a" stroke-width="2.1" stroke-linejoin="round"/>
+          <path d="M109 38 L123 25 L122 43 Z" fill="#e8b4b4"/>
+        </g>
+        <path d="M57 58 C56 41, 74 33, 96 34 C118 35, 133 45, 131 61 C129 77, 112 83, 93 82 C73 81, 58 72, 57 58 Z" fill="#faf7f0" stroke="#463f3a" stroke-width="2.2"/>
+        <path d="M64 43 C74 34, 88 33, 96 34 C94 46, 86 55, 60 56 C60 51, 62 46, 64 43 Z" fill="#8d8b8e"/>
+        <path d="M97 34 C111 35, 125 42, 129 55 C115 54, 104 47, 97 34 Z" fill="#8d8b8e"/>
+        <path d="M90 36 L90 43 M96 36 L96 44 M102 36 L101 43" stroke="#525053" stroke-width="1.8" stroke-linecap="round"/>
+        <g id="greyCatEyesSleep">
+          <path d="M71 58 Q78 63 85 58" fill="none" stroke="#463f3a" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M103 58 Q110 63 117 58" fill="none" stroke="#463f3a" stroke-width="2.2" stroke-linecap="round"/>
+        </g>
+        <g id="greyCatEyesWake" class="hidden">
+          <path d="M71 57 L85 57" stroke="#463f3a" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M73 57 A5 4 0 0 0 83 57 Z" fill="#463f3a"/>
+          <path d="M103 57 L117 57" stroke="#463f3a" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M105 57 A5 4 0 0 0 115 57 Z" fill="#463f3a"/>
+        </g>
+        <path d="M91 61 L97 61 L94 64 Z" fill="#e5989b" stroke="#463f3a" stroke-width="1.2"/>
+        <path d="M88 67 Q91 70 94 66 Q97 70 100 67" fill="none" stroke="#463f3a" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M62 61 L48 59 M62 65 L49 67" stroke="#463f3a" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M126 61 L140 59 M126 65 L139 67" stroke="#463f3a" stroke-width="1.5" stroke-linecap="round"/>
+      </g>
+    </g>
+    <ellipse cx="47" cy="80" rx="10" ry="7.5" fill="#fdfaf2" stroke="#463f3a" stroke-width="2.1"/>
+    <path d="M43 83 L44 79 M48 83 L49 79" stroke="#463f3a" stroke-width="1.5" stroke-linecap="round"/>
+    <ellipse cx="118" cy="81" rx="10" ry="7.5" fill="#fdfaf2" stroke="#463f3a" stroke-width="2.1"/>
+    <path d="M115 84 L116 80 M120 84 L120 80" stroke="#463f3a" stroke-width="1.5" stroke-linecap="round"/>
+  </svg>
+</div>`;
+
+/* ===== 流程與渲染 ===== */
+const SK="survey_draft_v1";
+const A={};let i=-1,busy=false,timer=null,startedAt=Date.now(),guideOpen=true;
+try{const d=JSON.parse(localStorage.getItem(SK)||"null");if(d&&typeof d==="object"){if(d.A)Object.assign(A,d.A);if(typeof d.i==="number"&&d.i>=-1&&d.i<Q.length)i=d.i;if(d.startedAt)startedAt=d.startedAt}}catch(e){}
+function save(){try{localStorage.setItem(SK,JSON.stringify({A,i,startedAt}))}catch(e){}}
+const $=s=>document.querySelector(s);
+const steps=()=>Q.filter(q=>!q.F||A.ROLE===0);
+const INTRO=`
+  <div class="flex gap-2 flex-wrap mb-3.5">
+    <span class="border-2 border-[#463f3a] bg-[#f4d2cb] rounded-full px-3.5 py-0.5 text-xs font-bold">${fmt("約 2～3 分鐘")}</span>
+    <span class="border-2 border-[#463f3a] bg-[#d5e0e8] rounded-full px-3.5 py-0.5 text-xs font-bold">完全匿名</span>
+  </div>
+  <h1 class="text-2xl sm:text-3xl font-black text-[#463f3a] leading-snug mb-3">團隊合作經驗與<wbr><em class="not-italic bg-gradient-to-b from-transparent via-transparent to-[#ffd369]">個人風格</em><wbr>調查問卷</h1>
+  <p class="text-sm sm:text-[15px] leading-relaxed text-[#4f4742] mb-5">${fmt("您好！本問卷旨在了解不同個人風格在小組合作中的互動方式與合作成果。填答約需 2～3 分鐘，所有資料僅供學術報告分析使用，採完全匿名方式進行，請依照您的真實經驗放心填答，感謝您的協助！")}</p>
+  <button class="w-full sketch-pill bg-[#9eb9d2] hover:bg-[#8eabc7] active:translate-y-0.5 py-3 px-4 text-lg font-black text-[#463f3a] shadow-[0_3px_0_rgba(70,63,58,0.25)] transition" id="go">開始填答</button>
+`;
+
+const isOn=(q,k)=>{const v=A[q.id];return q.type==="multi"?!!v&&v.includes(k):q.type==="recall"?!!v&&v.r===k:v===k};
+const answered=q=>{const v=A[q.id];return q.type==="recall"?!!v&&(v.r===0||!!v.v):q.type==="multi"?!!v&&v.length>0:v!==undefined};
+const canNext=q=>!!q.opt||answered(q);
+const nextLabel=(q,last)=>last?"送出問卷":(q.opt&&!answered(q)?"略過":"下一題");
+
+function sync(q){
+  document.querySelectorAll("[data-v]").forEach(b=>b.classList.toggle("active",isOn(q,+b.dataset.v)));
+  const n=$("#next");if(!n)return;
+  n.disabled=!canNext(q);
+  n.classList.toggle("opacity-45",!canNext(q));
+  n.classList.toggle("pointer-events-none",!canNext(q));
+  n.querySelector("span:first-child").textContent=nextLabel(q,steps().indexOf(q)===steps().length-1);
+}
+
+function render(){
+  const L=steps();
+  const badge=$("#progressBadge");
+  const fill=$("#progressBarFill");
+  const card=$("#appCard");
+  const navRow=$("#navRow");
+
+  if(i>=0&&i<L.length){
+    badge.classList.remove("hidden");
+    badge.textContent=`${i+1} / ${L.length}`;
+    fill.style.width=`${Math.max(8,Math.round((i+1)/L.length*100))}%`;
+  }else if(i>=L.length){
+    badge.classList.remove("hidden");
+    badge.textContent=`${L.length} / ${L.length}`;
+    fill.style.width="100%";
+  }else{
+    badge.classList.add("hidden");
+    fill.style.width="0%";
+  }
+
+  if(i<0){
+    card.innerHTML=INTRO;
+    navRow.innerHTML="";
+    navRow.classList.add("hidden");
+    $("#go").onclick=()=>{soundEngine.playPop();triggerTopCatExcited('開始囉！🐾');go(1)};
+  }else if(i>=L.length){
+    card.innerHTML=`
+      <div class="text-center py-4">
+        <div class="text-4xl mb-2">🐱✨</div>
+        <h1 class="text-2xl font-black text-[#463f3a] mb-2">感謝您的填答</h1>
+        <p class="text-sm text-[#574e48] leading-relaxed">${busy?"正在送出…":"您的回覆已送出"}</p>
+        <div id="err" class="mt-4 font-bold text-[#b8344f] text-sm"></div>
+      </div>`;
+    navRow.innerHTML="";
+    navRow.classList.add("hidden");
+  }else{
+    const q=L[i],v=A[q.id],[st,sd,col]=S[q.sec];
+    const m=q.t.match(/^(\d+)\.\s*/),n=m?m[1]:q.sec,txt=q.t.replace(/^\d+\.\s*/,"");
+    const hasGreyCat=(q.type==="anchor");
+    let body="";
+
+    if(q.type==="choice"||q.type==="multi"){
+      body=`<div class="grid gap-2.5">${q.o.map((o,k)=>`
+        <button type="button" data-v="${k}" class="sketch-opt-btn ${q.type==="multi"?"multi":""} ${isOn(q,k)?"active":""} flex items-center gap-3 text-left px-4 py-3 font-bold text-[15px] text-[#463f3a]">
+          <i></i><span class="fl flex-1 min-w-0">${fmt(o)}</span>
+        </button>`).join("")}</div>`;
+    }else if(q.type==="recall"){
+      body=`<div class="grid gap-2.5">
+        <div class="flex gap-2.5 items-stretch">
+          <button type="button" data-v="1" class="sketch-opt-btn ${isOn(q,1)?"active":""} flex-1 min-w-0 flex items-center gap-3 text-left px-4 py-3 font-bold text-[15px] text-[#463f3a]">
+            <i></i><span class="fl">記得，是</span>
+          </button>
+          <input id="mb" class="sketch-input ${isOn(q,1)?"":"hidden"}" maxlength="4" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="ENFP" value="${(v&&v.v)||""}">
+        </div>
+        <button type="button" data-v="0" class="sketch-opt-btn ${isOn(q,0)?"active":""} flex items-center gap-3 text-left px-4 py-3 font-bold text-[15px] text-[#463f3a]">
+          <i></i><span class="fl">不記得</span>
+        </button>
+      </div>`;
+    }else{
+      const lab=k=>(q.type==="agree"?AG[k]:q.type==="anchor"?(k===2?q.mid:""):(k===0?q.lo:k===4?q.hi:"")).replace("|","<wbr>");
+      const isAgree=(q.type==="agree");
+      const anchHtml=q.type==="anchor"?`
+        <div class="grid grid-cols-2 gap-2.5 sm:gap-3 mb-4">
+          <div id="leftOptionCard" class="sketch-card-left p-3 sm:p-3.5 flex flex-col justify-center min-h-[92px] transition-all duration-300">
+            <p class="text-[13px] sm:text-[14px] font-bold text-[#463f3a] leading-snug text-center">${fmt(q.l)}</p>
+          </div>
+          <div id="rightOptionCard" class="sketch-card-right p-3 sm:p-3.5 flex flex-col justify-center min-h-[92px] transition-all duration-300">
+            <p class="text-[13px] sm:text-[14px] font-bold text-[#463f3a] leading-snug text-center">${fmt(q.r)}</p>
+          </div>
+        </div>`:"";
+      const btnsHtml=`<div class="grid ${isAgree?"grid-cols-1 sm:grid-cols-5":"grid-cols-5"} gap-2 sm:gap-2.5">
+        ${[0,1,2,3,4].map(k=>{
+          const lbl=lab(k);
+          return `<button type="button" data-v="${k+1}" class="sketch-score-btn ${v===k+1?"active":""} ${isAgree?"min-h-[50px] sm:min-h-[76px] flex-row sm:flex-col justify-start sm:justify-center gap-3 sm:gap-1 px-4 sm:px-1":"min-h-[58px] sm:min-h-[64px] flex-col justify-center px-1"} flex items-center text-[#463f3a]">
+            <b class="text-xl sm:text-[24px] font-black leading-none">${k+1}</b>
+            ${lbl?`<span class="fl text-[11px] sm:text-[11px] font-bold leading-tight text-center opacity-85 ${isAgree?"text-sm sm:text-[11px]":""}" data-min="10">${lbl}</span>`:""}
+          </button>`;
+        }).join("")}
+      </div>`;
+      body=`<div class="relative">${hasGreyCat?GREY_CAT_HTML:""}${anchHtml}${btnsHtml}</div>`;
+    }
+
+    card.innerHTML=`
+      <div class="inline-block border-2 border-[#463f3a]/60 rounded-full px-4 py-1.5 mb-3.5 shadow-xs" style="background-color:${col}">
+        <h1 class="text-[14px] sm:text-[15px] font-bold text-[#3f3935] tracking-wide">${fmt(st)}</h1>
+      </div>
+
+      <div class="bg-[#fdf0cf]/90 border-2 border-dashed border-[#c7a96b] rounded-2xl px-3.5 py-2.5 mb-4 transition-all">
+        <button id="toggleGuideBtn" type="button" class="w-full flex items-center justify-between text-left focus:outline-none">
+          <span class="flex items-center gap-2 font-bold text-[#463f3a] text-[15px]">
+            <svg class="w-5 h-5 text-[#463f3a]" viewBox="0 0 36 36" fill="currentColor">
+              <ellipse cx="18" cy="23" rx="6.5" ry="5.2"/>
+              <circle cx="9.5" cy="16" r="2.8"/><circle cx="15" cy="12" r="3"/><circle cx="21" cy="12" r="3"/><circle cx="26.5" cy="16" r="2.8"/>
+            </svg>
+            說明
+          </span>
+          <svg id="guideChevron" class="w-5 h-5 text-[#463f3a] transition-transform duration-300" style="transform:rotate(${guideOpen?0:-90}deg)" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M7 10l5 5 5-5z"/>
+          </svg>
+        </button>
+        <div id="guideContent" class="mt-2 text-[13px] sm:text-[13.5px] leading-relaxed text-[#4f4742]" style="display:${guideOpen?"block":"none"}">${fmt(sd)}</div>
+      </div>
+
+      ${q.sub?`<div class="inline-block bg-[#fbf8f1] border-2 border-dashed border-[#463f3a] rounded-full px-3.5 py-0.5 text-xs sm:text-[13px] font-bold mb-3">${fmt(q.sub)}</div>`:""}
+
+      <div class="relative flex items-start gap-2.5 mb-4 ${hasGreyCat?"pr-24 sm:pr-28":""}">
+        <div class="w-9 h-9 rounded-full bg-[#ffd369] border-2 border-[#463f3a] flex items-center justify-center font-black text-lg text-[#463f3a] shrink-0 shadow-xs">${n}</div>
+        <h2 class="fl text-[17px] sm:text-[19px] font-black text-[#463f3a] tracking-tight leading-snug pt-0.5 min-w-0" data-min="15">${fmt(txt)}</h2>
+      </div>
+      ${q.h?`<div class="text-xs sm:text-[13.5px] opacity-75 -mt-2 mb-3 pl-11">${fmt(q.h)}</div>`:""}
+
+      <div class="${hasGreyCat?"mt-5":""}">${body}</div>
+    `;
+
+    navRow.classList.remove("hidden");
+    navRow.innerHTML=`
+      <button id="prev" type="button" class="sketch-pill bg-[#fbf8f1] hover:bg-[#f2ece1] active:translate-y-0.5 py-3 px-4 flex items-center justify-center gap-2 text-lg font-black text-[#463f3a] shadow-[0_3px_0_rgba(70,63,58,0.2)] transition" ${i===0?"style='visibility:hidden'":""}>
+        <span class="text-xl leading-none">←</span><span>上一題</span>
+      </button>
+      <button id="next" type="button" class="sketch-pill bg-[#9eb9d2] hover:bg-[#8eabc7] active:translate-y-0.5 py-3 px-4 flex items-center justify-center gap-2 text-lg font-black text-[#463f3a] shadow-[0_3px_0_rgba(70,63,58,0.25)] transition ${canNext(q)?"":"opacity-45 pointer-events-none"}" ${canNext(q)?"":"disabled"}>
+        <span>${nextLabel(q,i===L.length-1)}</span><span class="text-xl leading-none">→</span>
+      </button>
+    `;
+
+    document.getElementById('toggleGuideBtn').onclick=()=>{
+      guideOpen=!guideOpen;soundEngine.playPop();
+      document.getElementById('guideContent').style.display=guideOpen?'block':'none';
+      document.getElementById('guideChevron').style.transform=guideOpen?'rotate(0deg)':'rotate(-90deg)';
+    };
+
+    const gw=document.getElementById('greyCatWrapper');
+    if(gw){
+      gw.addEventListener('click',()=>triggerGreyCatReaction());
+      bindWandHover(gw,()=>triggerGreyCatReaction('鼻子癢癢的～💤'));
+    }
+
+    document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>pick(+b.dataset.v));
+    $("#prev").onclick=()=>{soundEngine.playPop();go(-1)};
+    $("#next").onclick=()=>{soundEngine.playPop();if(canNext(q))go(1)};
+    const mb=$("#mb");
+    if(mb)mb.oninput=()=>{mb.value=mb.value.toUpperCase().replace(/[^A-Z]/g,"");A[q.id]={r:1,v:mb.value};save();sync(q)};
+  }
+  window.scrollTo(0,0);
+  fit();
+}
+
+function go(d){clearTimeout(timer);i=Math.max(-1,i+d);save();render();if(i>=steps().length)submit()}
+function pick(v){
+  const q=steps()[i];clearTimeout(timer);soundEngine.playPop();
+  if(q.type==="multi"){
+    let a=(A[q.id]||[]).slice();const k=a.indexOf(v);
+    if(k>=0)a.splice(k,1);else if(v===q.excl)a=[v];else{a=a.filter(x=>x!==q.excl);a.push(v)}
+    if(a.length)A[q.id]=a;else delete A[q.id];
+    save();sync(q);return;
+  }
+  if(q.type==="recall"){
+    A[q.id]=v===1?{r:1,v:(A[q.id]&&A[q.id].v)||""}:{r:0};
+    const mb=$("#mb");mb.classList.toggle("hidden",v!==1);
+    save();sync(q);
+    if(v===1)mb.focus();else timer=setTimeout(()=>go(1),DELAY);
+    return;
+  }
+  A[q.id]=v;
+  if(q.type==="anchor"||q.type==="num"||q.type==="agree"){
+    if(v<=2)triggerTopCatExcited('好耶！🐾');
+    else if(v>=4)triggerGreyCatReaction('收到～💤');
+    else triggerBottomCatReaction('剛剛好～♡');
+  }else{
+    triggerTopCatExcited();
+  }
+  if(q.id==="ROLE"&&v!==0)Q.filter(x=>x.F).forEach(x=>delete A[x.id]);
+  save();sync(q);
+  timer=setTimeout(()=>go(1),DELAY);
+}
+
+document.addEventListener("keydown",e=>{
+  const L=steps();
+  if(e.target.tagName==="INPUT")return;
+  if(i<0&&e.key==="Enter")return go(1);
+  if(i<0||i>=L.length)return;
+  const q=L[i],n=+e.key;
+  if(q.type!=="recall"&&n>=1&&n<=(q.o?q.o.length:5))pick(q.o?n-1:n);
+  else if(e.key==="ArrowLeft"&&i>0)go(-1);
+});
+
+/* ===== 送出到 Supabase ===== */
+const sb=SUPABASE_URL.includes("YOUR-")?null:supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+async function submit(){
+  busy=true;
+  const answers={};steps().forEach(q=>answers[q.id]=A[q.id]);
+  const row={role:A.ROLE===0?"leader":"member",answers,meta:{v:2,ui:"cat",seconds:Math.round((Date.now()-startedAt)/1000),ua:navigator.userAgent,lang:navigator.language}};
+  try{
+    if(!sb)console.warn("尚未設定 Supabase，僅輸出至 console：",row);
+    else{const{error}=await sb.from("survey_responses").insert(row);if(error)throw error}
+    try{localStorage.removeItem(SK)}catch(e){}
+    busy=false;render();triggerTopCatExcited('測驗完成喵！🎉');
+  }catch(err){
+    busy=false;render();
+    $("#err").innerHTML=`送出失敗: ${err.message||"網路異常"}，請檢查網路後重試<br><button class="mt-3 sketch-pill bg-[#9eb9d2] px-5 py-2 text-[#463f3a]" id="retry">重新送出</button>`;
+    $("#retry").onclick=()=>{render();submit()};
+  }
+}
+render();
+(function(){
+  const done=()=>{fit();document.documentElement.classList.remove("wf-loading")};
+  const t=setTimeout(done,750);
+  const ready=document.fonts?document.fonts.ready:Promise.resolve();
+  Promise.all([ready,new Promise(r=>document.readyState==="complete"?r():addEventListener("load",r,{once:true}))]).then(()=>{clearTimeout(t);done()});
+})();
+</script>
+</body>
+</html>
