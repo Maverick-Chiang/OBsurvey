@@ -2,7 +2,7 @@
 <html lang="zh-Hant-TW">
 <head>
 <meta charset="utf-8">
-<script>(function(){document.documentElement.classList.add("wf-loading");var ui;try{ui=localStorage.getItem("survey_ui_v1")}catch(e){}if(!ui){var r=Math.random();ui=r<0.40?"cat":(r<0.55?"pixel":"classic");try{localStorage.setItem("survey_ui_v1",ui)}catch(e){}}function goTo(u){document.documentElement.style.visibility="hidden";setTimeout(function(){document.documentElement.style.visibility=""},1500);location.replace(new URL(u,location.href).href)}if(ui==="cat")goTo("index貓咪.html");else if(ui==="pixel")goTo("index (4).html");window.addEventListener("pageshow",function(){document.documentElement.style.visibility=""});})();</script>
+<script>(function(){document.documentElement.classList.add("wf-loading");var ui=null;try{if(localStorage.getItem("survey_draft_v1"))ui=localStorage.getItem("survey_ui_v1")}catch(e){}if(!ui){var r=Math.random();ui=r<0.40?"cat":(r<0.55?"pixel":"classic");try{localStorage.setItem("survey_ui_v1",ui)}catch(e){}}function goTo(u){document.documentElement.style.visibility="hidden";setTimeout(function(){document.documentElement.style.visibility=""},1500);location.replace(new URL(u,location.href).href)}if(ui==="cat")goTo("index貓咪.html");else if(ui==="pixel")goTo("index (4).html");window.addEventListener("pageshow",function(){document.documentElement.style.visibility=""});})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FFF4FA">
 <title>團隊合作經驗與個人風格調查問卷</title>
@@ -242,7 +242,7 @@ function render(){
       `<div class="scale ${q.type==="agree"?"ag":""}">${[0,1,2,3,4].map(k=>`<button data-v="${k+1}" class="${v===k+1?"on":""}"><b>${k+1}</b><span class="fl" data-min="10">${lab(k)}</span></button>`).join("")}</div>`;
     }
     h=`<div class="row"><span class="chip">${fmt(st)}</span></div>
-    <details class="note"><summary>說明</summary><p>${fmt(sd)}</p></details>
+    <details class="note" open><summary>說明</summary><p>${fmt(sd)}</p></details>
     ${q.sub?`<div class="sub fl" data-min="12">${fmt(q.sub)}</div>`:""}
     <div class="q"><span class="no">${n}</span><h2 class="fl" data-min="15">${fmt(txt)}</h2></div>${q.h?`<div class="hint fl" data-min="12">${fmt(q.h)}</div>`:""}
     <div class="ans">${body}</div>

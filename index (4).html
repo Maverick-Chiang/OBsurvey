@@ -240,7 +240,7 @@ function render(){
       `<div class="scale ${q.type==="agree"?"ag":""}">${[0,1,2,3,4].map(k=>`<button data-v="${k+1}" class="${v===k+1?"on":""}"><b>${k+1}</b><span class="fl" data-min="10">${lab(k)}</span></button>`).join("")}</div>`;
     }
     h=`<div class="row"><span class="chip">${fmt(st)}</span></div>
-    <details class="note"><summary>說明</summary><p>${fmt(sd)}</p></details>
+    <details class="note" open><summary>說明</summary><p>${fmt(sd)}</p></details>
     ${q.sub?`<div class="sub fl" data-min="12">${fmt(q.sub)}</div>`:""}
     <div class="q"><span class="no">${n}</span><h2 class="fl" data-min="15">${fmt(txt)}</h2></div>${q.h?`<div class="hint fl" data-min="12">${fmt(q.h)}</div>`:""}
     <div class="ans">${body}</div>
